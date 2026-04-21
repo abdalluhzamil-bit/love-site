@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الشعر 💌</title>
+
+<style>
+body {
+    background: black;
+    color: #ff4d88;
+    text-align: center;
+    font-size: 24px;
+    padding-top: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="text"></div>
+
+<script>
+let text = "أحبك بكل تفاصيلك... وجودك في حياتي هو أجمل حاجة ❤️";
+let i = 0;
+
+function type() {
+    if (i < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 70);
+    }
+}
+
+type();
+</script>
+
+</body>
+</html>

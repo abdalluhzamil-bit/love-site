@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع الحب ❤️</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background: black;
+    color: white;
+    overflow: hidden;
+}
+
+#site, #surprise {
+    display: none;
+}
+
+button {
+    padding: 10px 20px;
+    background: #ff4d88;
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+a {
+    display: block;
+    margin: 20px;
+    padding: 15px;
+    background: #ff4d88;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* القلوب */
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* اسم هدير */
+#name {
+    font-size: 50px;
+    color: #ff4d88;
+    text-shadow: 0 0 10px #ff4d88, 0 0 30px #ff4d88;
+    margin-bottom: 20px;
+    animation: glow 1.5s infinite alternate, bounce 1s infinite;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d88; }
+    to { text-shadow: 0 0 40px #ff99cc, 0 0 60px #ff4d88; }
+}
+
+@keyframes bounce {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+    <h2>ادخل كلمة السر ❤️</h2>
+    <input type="password" id="pass">
+    <br><br>
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<div id="surprise">
+    <h1 id="name"></h1>
+    <p id="typing"></p>
+    <button onclick="enterSite()">ادخل الموقع</button>
+</div>
+
+<div id="site">
+    <h1>❤️ أهلاً بيكي ❤️</h1>
+    <h3 id="counter"></h3>
+
+    <a href="poem.html">💌 صفحة الشعر</a>
+    <a href="photo.html">📸 صورتك</a>
+</div>
+
+<script>
+function checkPass() {
+    let password = document.getElementById("pass").value;
+
+    if(password === "dida 17/7/2008") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("surprise").style.display = "block";
+
+        showName();
+        startTyping();
+        startHearts();
+    } else {
+        alert("كلمة السر غلط 😢");
+    }
+}
+
+let girlName = "هدير ❤️";
+let n = 0;
+
+function showName() {
+    function typeName() {
+        if (n < girlName.length) {
+            document.getElementById("name").innerHTML += girlName.charAt(n);
+            n++;
+            setTimeout(typeName, 120);
+        }
+    }
+    typeName();
+}
+
+let message = "أنا بحبك جدًا ❤️ وجودك في حياتي هو أجمل حاجة حصلتلي 💕";
+let i = 0;
+
+function startTyping() {
+    function type() {
+        if (i < message.length) {
+            document.getElementById("typing").innerHTML += message.charAt(i);
+            i++;
+            setTimeout(type, 70);
+        }
+    }
+    type();
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+
+    }, 300);
+}
+
+function enterSite() {
+    document.getElementById("surprise").style.display = "none";
+    document.getElementById("site").style.display = "block";
+}
+
+let startDate = new Date("2026-04-01");
+
+function updateCounter() {
+    let now = new Date();
+    let diff = now - startDate;
+
+    let text = "";
+
+    if(diff < 0){
+        let remaining = Math.abs(diff);
+
+        let days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+        let hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+        let minutes = Math.floor((remaining / (1000 * 60)) % 60);
+
+        text = "⏳ فاضل: " + days + " يوم و " + hours + " ساعة و " + minutes + " دقيقة ❤️";
+    } else {
+        let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        let minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+        text = "💖 بقالنا: " + days + " يوم و " + hours + " ساعة و " + minutes + " دقيقة ❤️";
+    }
+
+    document.getElementById("counter").innerHTML = text;
+}
+
+setInterval(updateCounter, 1000);
+</script>
+
+</body>
+</html>
